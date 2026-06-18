@@ -1,12 +1,14 @@
 # work/
 
-每个需求一个子目录。主持人在这里建台账、读简报、派质询者只读此处。
+每个需求一个子目录。四个环节的 agent 都在这里读写；挑刺 agent 只读此处。
 
 ```
 work/<需求名>/
-├── brief.md     知识简报（一期手工喂入：会计准则/监管口径、价格源与上下游时点、同业参照 + 来源链接与抓取日期）
-├── ledger.md    决策台账（主持人从 templates/decision-ledger.md 初始化并维护）
-└── sketches/    （可选）口径图/数据流图/接口时点图
+├── knowledge/          ① 信息收集产物：可靠材料 + index.md 索引
+│   └── index.md
+├── design.md           ② 产品设计产物（ASCII 原型 + mermaid 流程）
+├── decisions.md        ③ 挑刺循环产物：决策记录（从 templates/decision-record.md 起）
+└── PRD.md              ④ 文档编写产物
 ```
 
-`_sample_债券估值核算/` 是一个最小样例，可直接用来空跑一遍循环、验证质询者隔离是否生效。
+`_sample_债券估值核算/` 是一个最小样例（含 `knowledge/index.md`），可用来空跑、验证挑刺隔离是否生效。

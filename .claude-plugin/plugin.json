@@ -1,9 +1,9 @@
 {
   "name": "jinshi",
   "version": "0.1.0",
-  "description": "金石（FinPM）— 决策驱动的金融机构系统 PRD 形成工具。面向给银行/保险/券商/资管做系统的产品经理，覆盖核算/簿记、定价、风控等模块。AI 不替人写文档，只管理文档的形成过程：追问把决策逼出来、挑刺做压力测试、审批门入档。一期心脏：主持人 + 质询者。",
+  "description": "金石（FinPM）— 决策驱动的金融机构系统 PRD 形成工具。面向给银行/保险/券商/资管做系统的产品经理，覆盖核算/簿记、定价、风控等模块。四环节：①信息收集(可靠信息源) ②产品设计brainstorming(ASCII+mermaid) ③挑刺(多角色文档审查) ④文档编写。证据绝对可靠、设计由人主导、挑刺逼出缺失、最后成文。",
   "author": {
     "name": "Guozhi PM"
   },
-  "keywords": ["fintech", "prd", "decision-ledger", "product-management"]
+  "keywords": ["fintech", "prd", "decision-record", "product-management"]
 }
