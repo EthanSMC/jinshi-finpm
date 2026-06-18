@@ -22,10 +22,12 @@
 
 | 环节 | agent | 形态 | 干什么 | 产物 |
 |---|---|---|---|---|
-| ① 信息收集 | `fin-research` | skill | 收集真实可靠材料，建索引，维护一个绝对可靠的信息源 | `knowledge/` + `index.md` |
-| ② 产品设计 | `fin-design` | skill | 和用户 brainstorm，产出大概设计 + 交互设计（实质>形式） | `design.md`（ASCII 原型 + mermaid 流程） |
-| ③ 挑刺 | `fin-challenger` | 受限工具 subagent | 读全部设计，带多领域背景从开发/测试/业务多角色审查缺失、向用户提问 | 提问清单 → `decisions.md` |
-| ④ 文档编写 | `fin-compile` | skill | 设计打磨够了，汇总设计 + 决策记录成文 | `PRD.md` |
+| ① 信息收集 | `fin-research` | 隔离 subagent | 收集真实可靠材料，建索引，维护一个绝对可靠的信息源 | `knowledge/` + `index.md` |
+| ② 产品设计 | `fin-design` | **skill（主线程交互）** | 和用户 brainstorm，产出大概设计 + 交互设计（实质>形式） | `design.md`（ASCII 原型 + mermaid 流程） |
+| ③ 挑刺 | `fin-challenger` | 受限工具 subagent | 读全部设计，带多领域背景从开发/测试/业务多角色审查缺失、提问 | 提问清单 → `decisions.md` |
+| ④ 文档编写 | `fin-compile` | 隔离 subagent | 设计打磨够了，汇总设计 + 决策记录成文 | `PRD.md` 草稿 |
+
+> 结构按"要不要隔离"分：只有②必须和你实时 brainstorm，做 skill；①③④ 隔离、只靠文件传递，做 subagent，由主线程派出、各自读写文件后返回小结。
 
 **②↔③ 是系统心脏**：设计 → 挑刺逼出缺失 → 用户拍板 → 更新设计，循环 2–3 轮收敛，再进 ④。
 
@@ -44,11 +46,11 @@
 jinshi/
 ├── .claude-plugin/plugin.json
 ├── skills/
-│   ├── fin-research/SKILL.md       ① 信息收集
-│   ├── fin-design/SKILL.md         ② 产品设计 brainstorming
-│   └── fin-compile/SKILL.md        ④ 文档编写
-├── agents/
-│   └── fin-challenger.md           ③ 挑刺（受限工具 subagent）
+│   └── fin-design/SKILL.md         ② 产品设计 brainstorming（主线程交互）
+├── agents/                         隔离 subagent（只靠文件传递）
+│   ├── fin-research.md             ① 信息收集
+│   ├── fin-challenger.md           ③ 挑刺（只读）
+│   └── fin-compile.md              ④ 文档编写
 ├── templates/
 │   ├── source-list.md              信源清单 + 可达性分级（①用）
 │   ├── decision-record.md          决策记录模板（③产物）

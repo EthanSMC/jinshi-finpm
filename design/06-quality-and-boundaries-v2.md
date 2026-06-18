@@ -21,20 +21,26 @@
 
 ## 二、Agent 边界契约（输入 / 产出 / 绝不做）
 
-| Agent | 输入 | 产出 | 绝不做 |
-|---|---|---|---|
-| ① fin-research | source-list、需求 | `knowledge/`（共享底座+每需求）+ index | 臆造材料、下产品结论、做设计 |
-| ② fin-design | knowledge/index、需求 | `design.md`（ASCII+mermaid） | 替用户定方向、写 PRD 成文、引无源口径不标注 |
-| ③ fin-challenger | design.md、knowledge、防漏背景（只读隔离） | 提问清单 + 缺失小结 | 改设计、替用户答、读 brainstorm 对话、写文件 |
-| ④ fin-compile | design.md、decisions.md、knowledge | `PRD.md` | 新增未决内容、定稿不经人 check |
+形态：只有 ② 必须与用户实时 brainstorm，做 **skill（主线程）**；①③④ 隔离、只靠文件传递，做 **subagent**，主线程派出、读写文件后返回小结。
+
+| Agent | 形态 | 输入 | 产出 | 绝不做 |
+|---|---|---|---|---|
+| ① fin-research | 隔离 subagent | source-list、需求 | `knowledge/`（共享底座+每需求）+ index | 臆造材料、下产品结论、做设计 |
+| ② fin-design | skill（主线程） | knowledge/index、需求 | `design.md`（ASCII+mermaid） | 替用户定方向、写 PRD 成文、引无源口径不标注 |
+| ③ fin-challenger | 受限只读 subagent | design.md、knowledge、防漏背景 | 提问清单 + 缺失小结 | 改设计、替用户答、读 brainstorm 对话、写文件 |
+| ④ fin-compile | 隔离 subagent | design.md、decisions.md、knowledge | `PRD.md` 草稿 | 新增未决内容、定稿不经人 check |
+
+> 为什么这么分：隔离对③是命门（读不到 brainstorm 才能逼出"没写下来"的漏）、对①④无害（自主收集/成文）；但对②是妨碍（必须和用户来回）。所以按"要不要隔离"分 skill/subagent，不是按环节数。
 
 ## 三、单写者纪律（防 agent 抢文件）
 
 每个产物只有一个写者，避免 pm-skills 那种"复杂度长在调用关系上"：
-- `knowledge/` ← 只 fin-research 写
-- `design.md` ← 只 fin-design 写
-- `decisions.md` ← 由主流程/用户记录（用户回答挑刺后写入）；**挑刺只读、只提议，不写**
-- `PRD.md` ← 只 fin-compile 写
+- `knowledge/` ← 只 fin-research（subagent）写
+- `design.md` ← 只 fin-design（主线程 skill）写
+- `decisions.md` ← 主线程（fin-design 会话）在用户回答挑刺后写入；**挑刺 subagent 只读、只提议，不写**
+- `PRD.md` ← 只 fin-compile（subagent）写草稿；定稿由用户 check 后在主线程确认
+
+> 主线程 = fin-design 这个 skill 跑的地方，也是和用户交互、派出三个 subagent、记录 decisions.md 的地方。三个 subagent 各自读写自己那份文件，互不抢。
 
 ## 四、两处边界张力，定解
 
