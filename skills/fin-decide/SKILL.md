@@ -68,4 +68,4 @@ description: 金石（FinPM）主持人——决策驱动地形成金融机构�
 
 - `templates/decision-ledger.md` — 台账模板
 - `templates/decision-checklist.md` — 决策清单 v1（估值核算/交易簿记：准则依据 + 计量账务）
-- `templates/challenge-rubric.md` — 四视角挑刺量规（质询者用，你也可据此判断质疑质量）
+- `templates/challenge-rubric.md` — 七维需求评审挑刺量规（质询者用，你也可据此判断质疑质量）
