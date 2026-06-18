@@ -37,7 +37,7 @@
 ## 怎么用（手动流程）
 1. `work/<需求>/` 建目录。
 2. **① fin-research**：建 `knowledge/` 可靠信息源 + 索引。
-3. **② fin-design**：brainstorm 出 `design.md`（ASCII 原型 + mermaid 流程，实质>形式）。
+3. **② fin-design**：先和用户定 `intent.md`（需求靶子），再 brainstorm 出 `design.md`（ASCII 原型 + mermaid 流程，实质>形式）。
 4. **③ fin-challenger**（子代理，只读 work 目录）：审查设计 → 提问 → 回填 `decisions.md`。回 ② 更新设计，循环。
 5. 用户和 AI 都觉得够了 → **④ fin-compile**：汇总成 `work/<需求>/PRD.md`，人逐段 check，过 DoD。
 
@@ -52,6 +52,7 @@ jinshi/
 │   ├── fin-challenger.md           ③ 挑刺（只读）
 │   └── fin-compile.md              ④ 文档编写
 ├── templates/
+│   ├── intent.md                   需求意图模板（②开头定，设计靶子 + 收敛边界）
 │   ├── source-list.md              信源清单 + 可达性分级（①用）
 │   ├── decision-record.md          决策记录模板（③产物）
 │   ├── decision-checklist.md       决策域参考（③挑刺的防漏背景，非主轴）
