@@ -43,7 +43,8 @@ fin-design 跟你 brainstorm 出大概设计 + 交互设计：**原型图 ASCII�
 
 ### 6. ④ 成文 → `PRD.md`
 派 `fin-compile`（subagent）。前置门：decisions 还有未确认就拒绝。它汇总 design + decisions 成 **PRD.md 草稿**（按功能模块组织、每段挂 `〔D-xx〕`）。
-- 你按 `templates/prd-acceptance-checklist.md`（DoD）**逐段 check**，过了才定稿。
+- **强制复挑闸**：成文后**必派 `fin-challenger`（复挑模式）审 PRD**——查夹带（没决策背书的内容）、断链、DoD 够不够。有"高"→ 退回补、重走。（实跑证明 ④ 会夹带，光自检会漏。）
+- 你再按 `templates/prd-acceptance-checklist.md`（DoD）**逐段 check**。**复挑 + 人 check 双过**才定稿。
 - 交下游技术设计 / 高保真设计。
 
 ### 7. facts 保鲜（随时）

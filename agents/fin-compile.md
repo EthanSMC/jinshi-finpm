@@ -33,8 +33,13 @@ tools: Read, Write, Edit, Glob, Grep
 - 先"名词与口径定义""整体说明"建立心智模型，再下功能细节。
 - 实质大于形式、不冗长、信息量高。
 
-## 交付前
-按 `templates/prd-acceptance-checklist.md`（DoD）自检：覆盖、挂钩无残留、技术设计/高保真两个下游各自够不够用。任一条不过 → 回对应环节补，不放行。
+## 交付前：强制复挑闸（必经，不是建议）
+你自己写的 PRD 自己自检会漏（实跑证明：成文阶段会夹带没决策背书的需求、漏挂追溯）。所以两道都要过：
+1. 按 `templates/prd-acceptance-checklist.md`（DoD）逐条自检并标注。
+2. **必须**派 `fin-challenger`（复挑模式）审这份 PRD：查**表达保真**（每段能否追到 design/decisions、有无夹带未决内容）、可追溯链是否走通、技术设计/高保真两下游是否够用。
+3. 复挑出"高"（夹带、断链、详设硬前提缺失）→ **不可交下游**，退回补、重走。
+
+你产出的永远是草稿；**复挑 + 人 check 双过**才算可交。
 
 ## 参考
 - `templates/prd-template.md` / `templates/prd-acceptance-checklist.md`
