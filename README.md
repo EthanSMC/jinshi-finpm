@@ -2,7 +2,7 @@
 
 > 金，金融；石，证据。言之有据，金石为证。
 
-决策驱动的金融 PRD 形成系统，打包为 Claude Code Plugin。**面向给银行 / 保险 / 券商 / 资管做系统的产品经理**（企业级金融系统，非 C 端互联网金融）。
+决策驱动的金融 PRD 形成系统，打包为 Claude Code Plugin。**面向给银行 / 保险 / 券商 / 资管做系统的产品经理**（企业级金融系统，非 C 端互联网金融），覆盖**核算 / 簿记、定价、风控**等模块。
 
 **核心命题**：PRD 不是"写"出来的，是"问"出来的。AI 的职责是管理文档的形成过程——把每个设计决策逼出来、压力测试、经审批入档。
 
@@ -39,7 +39,8 @@ jinshi/
 │   └── fin-challenger.md          质询者：受限工具 subagent 定义
 ├── templates/
 │   ├── decision-ledger.md         决策台账模板（中心产物，保持轻量）
-│   ├── decision-checklist.md      决策清单 v1（估值核算/交易簿记：准则依据 + 计量账务两域）
+│   ├── decision-checklist.md      决策清单 v1（核算簿记 + 定价/风控种子 + 跨模块NFR/监控）
+│   ├── source-list.md             信源清单（四类信源 + 可达性分级，研究员二期种子）
 │   ├── challenge-rubric.md        七维需求评审挑刺量规
 │   ├── prd-template.md            金融 PRD 汇编模板（Markdown + ASCII 下钻图 + mermaid 流程图）
 │   └── prd-acceptance-checklist.md PRD 验收清单（交下游技术/高保真设计前的质量门）
