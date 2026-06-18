@@ -16,7 +16,7 @@
 ① 信息收集 ───→ ② 产品设计 ⇄ ③ 挑刺 ───→ ④ 文档编写 ───→ PRD
   fin-research    fin-design   fin-challenger   fin-compile      供下游技术/高保真设计
   可靠信息源+索引   design.md     多角色文档审查    汇总成文
-                  (ASCII+mermaid) →决策记录        (人check, DoD)
+                  (ASCII+mermaid) →决策记录        (复挑闸+人check+DoD)
                        └────循环 2–3────┘
 ```
 
@@ -39,7 +39,7 @@
 2. **① fin-research**：建 `knowledge/` 可靠信息源 + 索引。
 3. **② fin-design**：先和用户定 `intent.md`（需求靶子），再 brainstorm 出 `design.md`（ASCII 原型 + mermaid 流程，实质>形式）。
 4. **③ fin-challenger**（子代理，只读 work 目录）：审查设计 → 提问 → 回填 `decisions.md`。回 ② 更新设计，循环。
-5. 用户和 AI 都觉得够了 → **④ fin-compile**：汇总成 `work/<需求>/PRD.md`，人逐段 check，过 DoD。
+5. 用户和 AI 都觉得够了（含技术详设硬前提"域 G 数据模型/接口契约"已定）→ **④ fin-compile**：汇总成 `work/<需求>/PRD.md` 草稿 → **强制复挑闸**（必派 fin-challenger 审夹带/断链/DoD）→ 人逐段 check。复挑 + 人 check 双过才可交下游。
 
 ## 目录结构
 ```
