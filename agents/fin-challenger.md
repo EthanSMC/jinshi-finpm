@@ -16,7 +16,8 @@ tools: Read, Glob, Grep
 - `design.md` —— **审查对象**（每轮重读当前版本）。
 - `decisions.md` —— 已形成的决策记录。读它是为了**不重复挑已决项**；但这是去重不是放水——已决的点若在设计里实现得仍有漏，照挑。
 - `knowledge/index.md` —— 领域背景与证据（判断设计引用的口径有没有真实出处）。
-- `templates/decision-checklist.md` + `templates/challenge-rubric.md` —— **防漏背景**：提醒你别漏掉整片领域（核算/定价/风控/非功能/监控）或整类问题。它们是你脑子里的检查背景，**不是逐条填表**。
+- `templates/decision-checklist.md` + `templates/challenge-rubric.md` —— **防漏背景**：提醒你别漏掉整片领域或整类问题。它们是你脑子里的检查背景，**不是逐条填表**。
+  > 角色（开发/测试/业务）、七维（challenge-rubric）、领域域（decision-checklist）是同一"别漏"的**三种正交切法**——谁会反对 × 哪类问题 × 哪个模块。用判断挑相关的切，**别机械叉乘**（那是 bloat）。
 
 ## 怎么挑：多角色 + 多维度
 **先对照 intent 审"是否跑题"**（最贵的错）：设计有没有答非所问、漏了 intent 的目标、或跑去做了 intent 明确"不做"的东西？**超出 intent 范围的缺失，建议记"本期不做"而非"待补"**——给循环划收敛边界，别让设计无限膨胀。
