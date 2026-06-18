@@ -1,0 +1,58 @@
+# 上手 · 跑一遍金石
+
+> 照着做就能走完一个需求。配套样例：`work/_sample_债券估值核算/`。
+> 原则贯穿全程：人做决策、证据可追溯、实质大于形式。
+
+## 谁写什么（单写者，先记住这张表）
+| 文件 | 谁写 | 形态 |
+|---|---|---|
+| `knowledge/`（共享底座 + 每需求） | ① fin-research | subagent |
+| `intent.md` | ② fin-design | skill（主线程，跟你交互） |
+| `design.md` | ② fin-design | skill |
+| `decisions.md` | ② fin-design（记你拍板的） | skill |
+| `PRD.md` | ④ fin-compile | subagent |
+
+挑刺 ③ **只读、不写**——它提问，你拍板，fin-design 落笔。
+
+---
+
+## 步骤
+
+### 0. 建目录
+`work/<需求名>/`。
+
+### 1. ① 信息收集 → `knowledge/`
+派 `fin-research`（subagent）：按 `templates/source-list.md` 的信源，收真实可靠材料，写成带 **F-ID** 的索引（`F-ID｜结论｜源｜源类型｜asOf｜现行性｜可达性`）。通用监管/准则进共享底座 `jinshi/knowledge/`，需求特有的进 `work/<需求>/knowledge/`。
+> 它抓不到的（内部持仓/科目/接口时点）会列成清单，**你来补**——不许臆造。
+
+### 2. ② 定意图 → `intent.md`
+调起 `fin-design`（skill），先和它一起定 `intent.md`：一句话需求、要解决的问题、目标、**范围与明确不做**、关键约束。这是设计的靶子。意图没立清不往下走。
+
+### 3. ② 设计 → `design.md`
+fin-design 跟你 brainstorm 出大概设计 + 交互设计：**原型图 ASCII、流程图 mermaid**。
+- 遇到**重大选择**（架构/口径/范围/关键交互），它给你 **2–3 个选项 + 权衡**让你选，不塞成品。
+- 你选的记进 `decisions.md`（标来源 `用户主动选`）。设计里的口径挂 `〔F-xx〕`。
+
+### 4. ③ 挑刺（循环 2–3 轮）
+派 `fin-challenger`（subagent，**只给 work 目录路径，别传对话**）。它读 `intent/design/decisions/knowledge`，从"是否跑题 + 开发/测试/业务多角色 + 可追溯"挑，返回**提问清单**。
+- 你逐条拍板 → **fin-design 把新决策记进 `decisions.md`**（来源 `挑刺逼出→用户拍板`，挂依据 `〔F-xx〕`）→ 更新 `design.md`。
+- 回到第 4 步再挑一轮。
+
+### 5. 判收敛 → 进成文
+满足：无"高"未决 + `decisions.md` 无"待确认/默认采纳AI(待确认)" + 连续 1–2 轮没新缺失 + 你认可。
+
+### 6. ④ 成文 → `PRD.md`
+派 `fin-compile`（subagent）。前置门：decisions 还有未确认就拒绝。它汇总 design + decisions 成 **PRD.md 草稿**（按功能模块组织、每段挂 `〔D-xx〕`）。
+- 你按 `templates/prd-acceptance-checklist.md`（DoD）**逐段 check**，过了才定稿。
+- 交下游技术设计 / 高保真设计。
+
+### 7. facts 保鲜（随时）
+监管/数据变了，再派 `fin-research` 复核：更新 fact、bump asOf、失效置标，并 `grep〔F-xx〕→〔D-xx〕` 出**受影响清单**（哪些决策/PRD 段要重看）。
+
+---
+
+## 追溯（任何时候）
+PRD 某段 `〔D-07〕` → `grep D-07 decisions.md` → 其 `〔F-012〕` → `grep F-012 knowledge` → 源 + asOf。引用即索引。
+
+## 全流程人做决策的三处
+② 开头的 intent ｜ ② 设计中的重大选择 ｜ ③ 循环里答挑刺。①④ 不产生决策。
