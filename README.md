@@ -56,9 +56,13 @@ jinshi/
 │   ├── challenge-rubric.md         多维度挑刺背景
 │   ├── prd-template.md             PRD 模板（④用，可读规格）
 │   └── prd-acceptance-checklist.md PRD 验收清单 DoD（④交付门）
+├── knowledge/                      ① 共享信息源底座（跨需求复用，fin-research 维护）
+│   └── index.md
 ├── design/                         设计演进笔记
-└── work/                           每个需求一个子目录
+└── work/                           每个需求一个子目录（design.md / decisions.md / PRD.md / knowledge/）
 ```
+
+> 信息源分两层：`jinshi/knowledge/` 共享底座（监管/准则/同业，长期维护）+ `work/<需求>/knowledge/` 该需求特有取证并回引底座。
 
 ## 不在当前范围
 研究员的自动抓取（一期信息源可半人工）、失效检测、原型走查——见 `../finpmresearchplan.md` 路线图。
