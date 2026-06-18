@@ -41,7 +41,9 @@ jinshi/
 │   ├── decision-ledger.md         决策台账模板（中心产物，保持轻量）
 │   ├── decision-checklist.md      决策清单 v1（估值核算/交易簿记：准则依据 + 计量账务两域）
 │   ├── challenge-rubric.md        七维需求评审挑刺量规
-│   └── prd-template.md            金融 PRD 汇编模板（Markdown + ASCII 下钻图 + mermaid 流程图）
+│   ├── prd-template.md            金融 PRD 汇编模板（Markdown + ASCII 下钻图 + mermaid 流程图）
+│   └── prd-acceptance-checklist.md PRD 验收清单（交下游技术/高保真设计前的质量门）
+├── design/                        设计演进笔记（逐次迭代追加）
 └── work/                          每个需求一个子目录，存放该需求的台账/简报/草图
 ```
 

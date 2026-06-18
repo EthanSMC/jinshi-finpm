@@ -55,7 +55,11 @@ description: 金石（FinPM）书记员——把决策台账里"已批准"的决
 - 人若直接改了 `PRD.md`,核对该改动是否对应某条已批准决策;不对应则提示"先补决策(回 fin-decide),再改文档",不擅自把它合理化。
 - 台账有 `已失效待重审` 的决策时,PRD 对应段落标注失效,不静默保留过期内容。
 
+## 交付前自检
+产出草稿后，按 `templates/prd-acceptance-checklist.md`（PRD 验收清单 / DoD）逐条自检并标注，再建议用户跑一次质询者复挑。任一条不过 → 回对应环节补，不放行"可交下游"。
+
 ## 参考文件
 - `templates/prd-template.md` — 金融 PRD 汇编模板(章节骨架与金融特有章节)
+- `templates/prd-acceptance-checklist.md` — PRD 验收清单（交下游前的质量门）
 - `templates/decision-ledger.md` — 台账结构(你的输入)
 - `templates/challenge-rubric.md` — 七维评审维度(决定每条决策在 PRD 里展开哪些面)
