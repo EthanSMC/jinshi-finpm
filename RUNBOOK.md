@@ -30,12 +30,12 @@
 
 ### 3. ② 设计 → `design.md`
 fin-design 跟你 brainstorm 出大概设计 + 交互设计：**原型图 ASCII、流程图 mermaid**。
-- 遇到**重大选择**（架构/口径/范围/关键交互），它给你 **2–3 个选项 + 权衡**让你选，不塞成品。
-- 你选的记进 `decisions.md`（标来源 `用户主动选`）。设计里的口径挂 `〔F-xx〕`。
+- **grill 式做决策**（融合 Grill Me）：重大选择**一次只逼一个**，先给你一个 **strawman 草案 + 理由**让你**反驳/修正/认可**，顺矛盾深钻——不一股脑甩选项、不让你从零写。
+- 你拍的记进 `decisions.md`（来源 `用户主动选`/`驳回strawman改X`/`认可strawman`）。口径挂 `〔F-xx〕`。
 
 ### 4. ③ 挑刺（循环 2–3 轮）
 派 `fin-challenger`（subagent，**只给 work 目录路径，别传对话**）。它读 `intent/design/decisions/knowledge`，从"是否跑题 + 开发/测试/业务多角色 + 可追溯"挑，返回**提问清单**。
-- 你逐条拍板 → **fin-design 把新决策记进 `decisions.md`**（来源 `挑刺逼出→用户拍板`，挂依据 `〔F-xx〕`）→ 更新 `design.md`。
+- 挑刺返回的问题**按严重度、每条带 strawman**；fin-design **一次一个 grill** 给你（不一股脑甩）→ 你逐条拍板 → 记进 `decisions.md`（来源 `挑刺逼出→用户拍板`，挂 `〔F-xx〕`）→ 更新 `design.md`。
 - 回到第 4 步再挑一轮。
 
 ### 5. 判收敛 → 进成文
