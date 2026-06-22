@@ -28,10 +28,11 @@
 ### 2. ② 定意图 → `intent.md`
 调起 `fin-design`（skill），先和它一起定 `intent.md`：一句话需求、要解决的问题、目标、**范围与明确不做**、关键约束。这是设计的靶子。意图没立清不往下走。
 
-### 3. ② 设计 → `design.md`
-fin-design 跟你 brainstorm 出大概设计 + 交互设计：**原型图 ASCII、流程图 mermaid**。
-- **grill 式做决策**（融合 Grill Me）：重大选择**一次只逼一个**，先给你一个 **strawman 草案 + 理由**让你**反驳/修正/认可**，顺矛盾深钻——不一股脑甩选项、不让你从零写。
-- 你拍的记进 `decisions.md`（来源 `用户主动选`/`驳回strawman改X`/`认可strawman`）。口径挂 `〔F-xx〕`。
+### 3. ② 设计 → `design.md`（建设性 brainstorming，参考 superpowers）
+出设计前先 brainstorm：**一次一个澄清问题**（多选优先）→ 重大选择**提 2–3 方案 + 领头推荐**让你选/改/否 → **分节呈现、逐节批准** → 收敛后落 design.md（原型 ASCII、流程 mermaid）。
+- 大需求先判要不要**拆模块**；再小的需求也走、只是**缩短不跳过**。
+- 你拍的记进 `decisions.md`（来源 `用户主动选`/`认可推荐`/`改推荐为X`）。口径挂 `〔F-xx〕`。
+- 这是**建设性**搭设计；对抗性挑刺在 ③（别在这步自己跟自己对抗）。
 
 ### 4. ③ 挑刺（循环 2–3 轮）
 派 `fin-challenger`（subagent，**只给 work 目录路径，别传对话**）。它读 `intent/design/decisions/knowledge`，从"是否跑题 + 开发/测试/业务多角色 + 可追溯"挑，返回**提问清单**。

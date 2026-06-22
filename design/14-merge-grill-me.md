@@ -1,6 +1,8 @@
 # 设计笔记 14 · 融合 Grill Me 的核心
 
 > 参考社区 skill **Grill Me**（mattpocock 等，github.com/mattpocock/skills）。它和金石同一内核（"问出来不是生成"、决策树、留痕），但**"怎么问"比我们成熟**。本轮把它的核心融进金石的人机交互。
+>
+> **归位（重要，见 design/15）**：Grill Me 是**对抗性挑刺 → 属③**；建设性的"出设计之前的 brainstorming"→ 属②，参考 superpowers brainstorming。下面 grill 三招主要落在 **③（及主线程把③的提问一次一个端给用户）**，不是让②自己跟自己 grill。
 
 ## 借的核心三点
 1. **一次只问一个**：按依赖/严重度排序，逐个逼，钉死再下一个——不一股脑甩清单。
