@@ -1,2 +1,21 @@
-work/*/ledger.md
 .DS_Store
+
+# Runtime directories moved out of the plugin package.
+/knowledge/
+/work/
+
+# Local Claude Code state.
+.claude/
+plugin-test/.claude/
+
+# Plugin test runtime output. Keep only empty skeleton dirs.
+plugin-test/.jinshi/**
+!plugin-test/.jinshi/
+!plugin-test/.jinshi/knowledge/
+!plugin-test/.jinshi/knowledge/.gitkeep
+!plugin-test/.jinshi/work/
+!plugin-test/.jinshi/work/.gitkeep
+plugin-test/prd/
+plugin-test/raw/
+plugin-test/knowledge/
+plugin-test/work/

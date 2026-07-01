@@ -7,7 +7,7 @@
 |---|---|---|
 | 性质 | **建设性**：和用户一起搭出设计 | **对抗性**：攻击写下来的设计 |
 | 参考 | superpowers brainstorming | Grill Me |
-| 做法 | 一次一个澄清问题 → 提 2–3 方案 + 领头推荐 → 分节呈现逐节批准 | 一次一个尖锐质疑 + strawman 让人驳 + 顺矛盾深钻 |
+| 做法 | 一次一个澄清问题 → 提 2–3 方案 + 领头推荐 → 分节呈现逐节批准 | **主审 `design.md`**：一次一个尖锐质疑 + strawman 让人驳 + 顺矛盾深钻；`decisions.md` 只作辅助对照 |
 | 谁做 | fin-design（主线程，和用户来回） | fin-challenger（隔离 subagent）→ 主线程把提问一次一个端给用户 |
 
 两者都"一次一个"，但一个是"帮你想清楚要做什么"，一个是"攻击你做出来的东西"。塞混了，②就变成自己跟自己对抗（没意义），③就变成替用户搭设计（丢了对抗纯粹）。
@@ -19,6 +19,6 @@
 
 ## 落点
 - `fin-design`：第一步"定意图 + 大需求先拆"；新"出设计之前：brainstorming"段（superpowers 式）；"写 design.md"段；明确"②建设性 / ③对抗性"分工；来源枚举改 `认可推荐`/`改推荐为X`。
-- `fin-challenger` / `challenge-rubric`：保留 Grill Me 的 strawman + 严重度排序（属③）。
+- `fin-challenger` / `challenge-rubric`：保留 Grill Me 的 strawman + 严重度排序（属③），且明确③主要挑刺 `design.md`，不是主要挑 `decisions.md`。
 - `RUNBOOK` ②步改建设性 brainstorming；③步保留 grill。
 - design/14 加归位说明。

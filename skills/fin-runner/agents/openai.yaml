@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fin Runner"
+  short_description: "Route 金石 workflow stages and enforce gates."
+  default_prompt: "Run the 金石 workflow for this需求: check current files, identify the stage, enforce gates, and tell me the next correct action."

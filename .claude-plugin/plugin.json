@@ -1,7 +1,7 @@
 {
   "name": "jinshi",
   "version": "0.1.0",
-  "description": "金石（FinPM）— 决策驱动的金融机构系统 PRD 形成工具。面向给银行/保险/券商/资管做系统的产品经理，覆盖核算/簿记、定价、风控等模块。四环节：①信息收集(可靠信息源) ②产品设计brainstorming(ASCII+mermaid) ③挑刺(多角色文档审查) ④文档编写。证据绝对可靠、设计由人主导、挑刺逼出缺失、最后成文。",
+  "description": "金石（FinPM）— 决策驱动的金融机构系统 PRD 形成工具。面向给银行/保险/券商/资管做系统的产品经理，覆盖核算/簿记、定价、风控等模块。前台只让 PM 提供资料、确认范围、回答关键拍板问题、审 PRD；Claude Code 推荐用 /jinshi 入口，由 fin-runner 在主线程可见派发 named agents：①fin-research 资料理解/证据归一 ②fin-design 产品设计 brainstorming(ASCII+mermaid) ③fin-challenger 主审设计文档的多角色挑刺 ④fin-compile 公司业务规格说明书成文，并由 fin-challenger 复挑。设计由人主导，证据不臆造，PRD 说清产品级链路但不替技术写底层 schema/API；后台产物写当前项目 .jinshi/，PM 可见 PRD 导出到 prd/<需求>/PRD.md，均不写插件包。",
   "author": {
     "name": "Guozhi PM"
   },
